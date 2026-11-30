@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交互式数据总表模板</title>
+<style>
+:root{--bg:#f8f9fa;--card:#fff;--text:#1a1a2e;--sub:#555;--border:#e0e0e0;--pri:#1a5276;--accent:#2980b9;--green:#27ae60;--yellow:#f4d03f;--orange:#f39c12;--red:#e74c3c;--shadow:0 2px 8px rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+.container{max-width:1400px;margin:0 auto;padding:0 20px}
+h2{font-size:1.6em;color:var(--pri);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+.card{background:var(--card);border-radius:10px;padding:25px;box-shadow:var(--shadow);margin-bottom:20px}
+/* === 表格与交互样式（配色可换，行为不变）=== */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.85em;background:var(--card);border-radius:8px;box-shadow:var(--shadow)}
+thead th:first-child{border-top-left-radius:8px}
+thead th:last-child{border-top-right-radius:8px}
+th{background:var(--pri);color:#fff;padding:10px 4px;text-align:center;font-weight:600;position:sticky;top:0;z-index:10;white-space:normal;font-size:.95em;line-height:1.25}
+td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--border);white-space:nowrap;font-size:.96em}
+tr:hover{background:#f0f4f8}
+.table-scroll{overflow-x:visible;border:1px solid #dfe6ec;border-radius:8px}
+.float-head{position:fixed;top:0;left:0;right:0;display:none;z-index:99;overflow:hidden;border-radius:0 0 8px 8px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.float-head table{box-shadow:none;border-radius:0;margin:0}
+th.sortable{cursor:pointer;user-select:none;transition:filter .15s}
+th.sortable:hover{filter:brightness(1.12)}
+th .sort-ind{font-size:.7em;opacity:.5;margin-left:3px;font-weight:400}
+th.sort-asc .sort-ind,th.sort-desc .sort-ind{opacity:1;color:#ffd54f;font-weight:700}
+.group-row td{background:#2c3e50;color:#fff;font-weight:700;text-align:left;padding:9px 14px;font-size:.95em;letter-spacing:.5px;border-bottom:2px solid #1a252f}
+.group-row td .grp-sub{font-weight:400;font-size:.85em;opacity:.85;margin-left:10px;letter-spacing:0}
+#resetSort{color:var(--accent);cursor:pointer;text-decoration:underline;font-weight:600}
+.pct-0-20{background:#27ae60;color:#fff;font-weight:600}
+.pct-20-40{background:#82e0aa;color:#1a1a2e}
+.pct-40-60{background:#f4d03f;color:#1a1a2e}
+.pct-60-80{background:#f39c12;color:#fff;font-weight:600}
+.pct-80-100{background:#e74c3c;color:#fff;font-weight:700}
+.na{color:#aaa;font-style:italic}
+.chg-up{color:#e74c3c;font-size:.72em;font-weight:700}
+.chg-dn{color:#27ae60;font-size:.72em;font-weight:700}
+.marker-cn{background:#fef9e7}.marker-us{background:#eaf2f8}.marker-eu{background:#eafaf1}
+@media(max-width:768px){table{font-size:.75em}}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>交互式数据总表</h2>
+  <div class="card">
+    <p style="font-size:.8em;color:var(--sub);margin-bottom:10px">
+      💡 默认按市场分组；页面下滚表头自动浮动；点击列头排序（首次升序、再次降序），排序后切平铺，
+      <span id="resetSort">↺ 恢复分组视图</span>返回分组。N/A 恒排末尾。趋势图悬停显示逐月数值与来源。
+    </p>
+    <div class="table-scroll">
+      <table id="dataTable">
+        <thead><tr>
+          <th data-key="m">市场</th>
+          <th data-key="name">标的名称</th>
+          <th data-key="type">类型</th>
+          <th data-key="v">最新值</th>
+          <th>趋势(13个月)</th>
+          <th data-key="pct">百分位</th>
+        </tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+/* ==================== 数据层（替换这里）==================== */
+const ROWS=[
+  {m:"cn",name:"标的A",en:"A",type:"宽基",v:12.3,pct:45},
+  {m:"us",name:"标的B",en:"B",type:"宽基",v:24.1,pct:88},
+  {m:"eu",name:"标的C",en:"C",type:"行业",v:15.7,pct:null}  // null = 缺失，恒排末尾
+];
+const mLabels={cn:"中国",us:"美国",eu:"欧洲"};
+const mColors={cn:"#2980b9",us:"#1a5276",eu:"#27ae60"};
+const MONTHS=["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"];
+// 每条 v 数组按 MONTHS 顺序；null = 该月无数据，不补值不连线；s = 来源标注
+const trends={
+  "标的A":{s:"源X·原指数月度实测",v:[11,11.2,11.5,11.3,11.8,12.0,12.1,11.9,12.2,12.4,12.1,12.0,12.3]},
+  "标的B":{s:"源X·原指数月度实测",v:[22,22.5,23,22.8,23.4,23.9,24.2,23.8,24.5,24.8,24.3,null,null]},
+  "标的C":{s:"源Y·ETF代理（非指数本身）",v:[14,14.3,14.6,14.4,null,14.9,15.1,14.8,15.3,15.5,15.2,15.6,15.7]}
+};
+const GROUPS=[
+  {label:"① 人民币市场",ms:["cn"],sub:"共1个标的"},
+  {label:"② 美元市场",ms:["us"],sub:"共1个标的"},
+  {label:"③ 欧洲市场",ms:["eu"],sub:"共1个标的"}
+];
+const COLS=6; // 列数，供分组行 colspan
+
+/* ==================== 格式化函数 ==================== */
+function pCls(v){if(v==null)return"na";if(v<20)return"pct-0-20";if(v<40)return"pct-20-40";if(v<60)return"pct-40-60";if(v<80)return"pct-60-80";return"pct-80-100";}
+function fPct(v){if(v==null)return'<span class="na">N/A</span>';return'<span class="'+pCls(v)+'" style="padding:3px 8px;border-radius:4px;display:inline-block">'+v+'%</span>';}
+function chgB(v){if(v==null||v===0)return"";const a=Math.round(Math.abs(v)*10)/10;return v>0?' <span class="chg-up">▲'+a+'</span>':' <span class="chg-dn">▼'+a+'</span>';}
+
+/* ==================== 4. 趋势迷你图 ==================== */
+function sparkSVG(d){
+  const t=trends[d.name];
+  if(!t||!Array.isArray(t.v))return'<span class="na">N/A</span>';
+  const W=92,H=38,P=4;
+  const x=i=>P+(i/(MONTHS.length-1))*(W-2*P);
+  const vals=t.v.map((v,i)=>({i,v:(typeof v==="number"?v:null),m:MONTHS[i]})).filter(p=>p.v!==null);
+  if(vals.length===0)return'<span class="na">N/A</span>';
+  const avg=vals.reduce((s,p)=>s+p.v,0)/vals.length;
+  let half=Math.max(...vals.map(p=>Math.abs(p.v-avg)))*1.15;
+  if(!(half>0))half=1;
+  const y=v=>H/2-((v-avg)/half)*(H/2-P);
+  const line=vals.map(p=>({i:p.i,x:x(p.i),y:y(p.v),v:p.v,m:p.m}));
+  const yAvg=y(avg);
+  const c=mColors[d.m]||"#888";
+  const segs=[];
+  line.forEach(p=>{const last=segs[segs.length-1];if(last&&p.i===last[last.length-1].i+1)last.push(p);else segs.push([p]);});
+  const polys=segs.map(s=>s.length>1?'<polyline points="'+s.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="1.6" opacity=".85"/>':'').join('');
+  const visDots=line.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="2.6" fill="'+c+'" opacity=".85"/>').join("");
+  const hitDots=line.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="7" fill="transparent" pointer-events="all"/>').join("");
+  const lineAttr=line.map(p=>p.m+":"+p.v+":"+p.x.toFixed(1)+":"+p.y.toFixed(1)).join(",");
+  return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" data-spark="1" data-nm="'+d.name+'" data-src="'+t.s+'" data-line="'+lineAttr+'" style="display:block;margin:auto;overflow:visible;cursor:crosshair">'
+    +'<line x1="'+P+'" y1="'+yAvg.toFixed(1)+'" x2="'+(W-P)+'" y2="'+yAvg.toFixed(1)+'" stroke="#999" stroke-width="1" stroke-dasharray="2,2" opacity=".55"/>'
+    +polys+visDots
+    +'<circle class="spk-hl" cx="0" cy="0" r="5" fill="none" stroke="'+c+'" stroke-width="2" opacity="0"/>'
+    +hitDots+'</svg>';
+}
+
+/* ==================== 5. 逐点 tooltip ==================== */
+(function(){
+  if(typeof document==="undefined")return;
+  const tip=document.createElement("div");
+  tip.id="spkTip";
+  tip.style.cssText="position:fixed;display:none;z-index:99999;pointer-events:none;background:rgba(33,33,33,.94);color:#fff;font-size:12px;line-height:1.6;padding:6px 10px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap";
+  document.body.appendChild(tip);  // 关键：必须挂载
+  let lastHl=null;
+  function show(e){
+    const svg=(e.target&&typeof e.target.closest==="function")?e.target.closest("svg[data-spark]"):null;
+    if(!svg){if(lastHl){lastHl.setAttribute("opacity","0");lastHl=null;}tip.style.display="none";return;}
+    const raw=svg.getAttribute("data-line");if(!raw)return;
+    const pts=raw.split(",").map(s=>{const a=s.split(":");return{m:a[0],v:a[1],x:parseFloat(a[2]),y:parseFloat(a[3])};});
+    const rect=svg.getBoundingClientRect();if(!rect||!rect.width)return;
+    const mx=e.clientX-rect.left;let p=pts[0];
+    pts.forEach(q=>{if(Math.abs(q.x-mx)<Math.abs(p.x-mx))p=q;});  // 最近点吸附
+    const hl=svg.querySelector(".spk-hl");
+    if(hl){hl.setAttribute("cx",p.x);hl.setAttribute("cy",p.y);hl.setAttribute("opacity",".9");if(lastHl&&lastHl!==hl)lastHl.setAttribute("opacity","0");lastHl=hl;}
+    tip.innerHTML="<b>"+svg.getAttribute("data-nm")+"</b> · "+p.m+"<br>值 = <b style='font-size:14px'>"+parseFloat(p.v).toFixed(2)+"</b><br><span style='opacity:.75;font-size:11px'>来源："+(svg.getAttribute("data-src")||"")+"</span>";
+    tip.style.display="block";
+    const r=tip.getBoundingClientRect(),pad=10;
+    let lx=e.clientX+pad,ly=e.clientY+pad;
+    if(lx+r.width>(window.innerWidth||1024)-8)lx=e.clientX-r.width-pad;
+    if(ly+r.height>(window.innerHeight||768)-8)ly=e.clientY-r.height-pad;
+    tip.style.left=Math.max(4,lx)+"px";tip.style.top=Math.max(4,ly)+"px";
+  }
+  document.addEventListener("mousemove",show,{passive:true});
+  document.addEventListener("pointermove",show,{passive:true});
+  document.addEventListener("pointerdown",show,{passive:true});
+  document.addEventListener("scroll",()=>{tip.style.display="none";},{passive:true,capture:true});
+})();
+
+/* ==================== 行渲染 / 3. 分组 / 1. 排序 ==================== */
+const tb=document.getElementById("tableBody");
+function rowHTML(d){
+  return '<td style="font-weight:600">'+mLabels[d.m]+'</td>'
+    +'<td style="font-weight:600;text-align:left;padding-left:12px">'+d.name+'<br><span style="font-size:.8em;color:#888">'+d.en+'</span></td>'
+    +'<td>'+d.type+'</td>'
+    +'<td style="font-weight:600">'+(d.v==null?'<span class="na">N/A</span>':d.v)+chgB(d.vChg)+'</td>'
+    +'<td>'+sparkSVG(d)+'</td>'
+    +'<td>'+fPct(d.pct)+'</td>';
+}
+function renderRows(list){tb.innerHTML="";list.forEach(d=>{const tr=document.createElement("tr");tr.className="marker-"+d.m;tr.innerHTML=rowHTML(d);tb.appendChild(tr);});}
+function renderGrouped(){
+  tb.innerHTML="";
+  GROUPS.forEach(g=>{
+    const gr=document.createElement("tr");gr.className="group-row";
+    gr.innerHTML='<td colspan="'+COLS+'">'+g.label+'<span class="grp-sub">'+g.sub+'</span></td>';
+    tb.appendChild(gr);
+    ROWS.filter(d=>g.ms.includes(d.m)).forEach(d=>{const r=document.createElement("tr");r.className="marker-"+d.m;r.innerHTML=rowHTML(d);tb.appendChild(r);});
+  });
+}
+renderGrouped();
+
+let curSort=null,curDir=1;
+function clearInd(){document.querySelectorAll("#dataTable thead th").forEach(t=>{t.classList.remove("sort-asc","sort-desc");const i=t.querySelector(".sort-ind");if(i)i.textContent="↕";});}
+document.querySelectorAll("#dataTable thead th[data-key]").forEach(th=>{
+  th.classList.add("sortable");th.insertAdjacentHTML("beforeend",'<span class="sort-ind">↕</span>');
+  th.addEventListener("click",()=>{
+    const k=th.dataset.key;curDir=(curSort===k)?-curDir:1;curSort=k;clearInd();
+    th.classList.add(curDir>0?"sort-asc":"sort-desc");th.querySelector(".sort-ind").textContent=curDir>0?"▲":"▼";
+    const list=[...ROWS].sort((a,b)=>{const va=a[k],vb=b[k];const an=va==null,bn=vb==null;
+      if(an&&bn)return 0;if(an)return 1;if(bn)return -1;
+      if(typeof va==="string")return String(va).localeCompare(String(vb),"zh")*curDir;
+      return (va-vb)*curDir;});
+    renderRows(list);
+  });
+});
+const rs=document.getElementById("resetSort");
+if(rs)rs.addEventListener("click",()=>{curSort=null;curDir=1;clearInd();renderGrouped();});
+
+/* ==================== 2. 页面级浮动表头 ==================== */
+(function(){
+  const wrap=document.querySelector(".table-scroll");
+  const table=document.getElementById("dataTable");
+  const thead=table&&table.querySelector("thead");
+  if(!wrap||!thead||typeof wrap.getBoundingClientRect!=="function")return;
+  const origTh=Array.from(thead.querySelectorAll("th"));
+  const floatWrap=document.createElement("div");floatWrap.className="float-head";
+  const floatTable=document.createElement("table");floatTable.innerHTML=thead.innerHTML;
+  floatWrap.appendChild(floatTable);document.body.appendChild(floatWrap);
+  const floatTh=Array.from(floatTable.querySelectorAll("th"));
+  floatTh.forEach((fth,i)=>{fth.style.cursor="pointer";fth.addEventListener("click",()=>{if(origTh[i])origTh[i].click();});});
+  function sync(){
+    const rect=wrap.getBoundingClientRect();const headerH=thead.offsetHeight||40;
+    const active=rect.top<=-headerH&&rect.bottom>headerH+60;
+    if(active){
+      floatWrap.style.display="block";
+      floatWrap.style.left=Math.max(0,rect.left)+"px";floatWrap.style.width=rect.width+"px";
+      floatTable.style.width=table.offsetWidth+"px";
+      floatTh.forEach((fth,i)=>{if(origTh[i])fth.style.width=origTh[i].offsetWidth+"px";});
+      floatWrap.scrollLeft=wrap.scrollLeft;
+    }else{floatWrap.style.display="none";}
+  }
+  window.addEventListener("scroll",sync,{passive:true});
+  window.addEventListener("resize",sync);
+  wrap.addEventListener("scroll",sync,{passive:true});
+  sync();
+})();
+</script>
+</body>
+</html>
