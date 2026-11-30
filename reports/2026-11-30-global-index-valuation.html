@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球股指估值报告模板</title>
+<style>
+:root{--bg:#f8f9fa;--card:#fff;--text:#1a1a2e;--sub:#555;--border:#e0e0e0;--pri:#1a5276;--accent:#2980b9;--green:#27ae60;--yellow:#f4d03f;--orange:#f39c12;--red:#e74c3c;--shadow:0 2px 8px rgba(0,0,0,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+.container{max-width:1400px;margin:0 auto;padding:0 20px}
+h2{font-size:1.6em;color:var(--pri);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--accent)}
+.card{background:var(--card);border-radius:10px;padding:25px;box-shadow:var(--shadow);margin-bottom:20px}
+/* === 表格与交互样式（配色可换，行为不变）=== */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.85em;background:var(--card);border-radius:8px;box-shadow:var(--shadow)}
+thead th:first-child{border-top-left-radius:8px}
+thead th:last-child{border-top-right-radius:8px}
+th{background:var(--pri);color:#fff;padding:10px 4px;text-align:center;font-weight:600;position:sticky;top:0;z-index:10;white-space:normal;font-size:.95em;line-height:1.25}
+td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--border);white-space:nowrap;font-size:.96em}
+tr:hover{background:#f0f4f8}
+.table-scroll{overflow-x:visible;border:1px solid #dfe6ec;border-radius:8px}
+.float-head{position:fixed;top:0;left:0;right:0;display:none;z-index:99;overflow:hidden;border-radius:0 0 8px 8px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.float-head table{box-shadow:none;border-radius:0;margin:0}
+th.sortable{cursor:pointer;user-select:none;transition:filter .15s}
+th.sortable:hover{filter:brightness(1.12)}
+th .sort-ind{font-size:.7em;opacity:.5;margin-left:3px;font-weight:400}
+th.sort-asc .sort-ind,th.sort-desc .sort-ind{opacity:1;color:#ffd54f;font-weight:700}
+.group-row td{background:#2c3e50;color:#fff;font-weight:700;text-align:left;padding:9px 14px;font-size:.95em;letter-spacing:.5px;border-bottom:2px solid #1a252f}
+.group-row td .grp-sub{font-weight:400;font-size:.85em;opacity:.85;margin-left:10px;letter-spacing:0}
+#resetSort{color:var(--accent);cursor:pointer;text-decoration:underline;font-weight:600}
+.pct-0-20{background:#27ae60;color:#fff;font-weight:600}
+.pct-20-40{background:#82e0aa;color:#1a1a2e}
+.pct-40-60{background:#f4d03f;color:#1a1a2e}
+.pct-60-80{background:#f39c12;color:#fff;font-weight:600}
+.pct-80-100{background:#e74c3c;color:#fff;font-weight:700}
+.na{color:#aaa;font-style:italic}
+.chg-up{color:#e74c3c;font-size:.72em;font-weight:700}
+.chg-dn{color:#27ae60;font-size:.72em;font-weight:700}
+.marker-cn{background:#fef9e7}.marker-us{background:#eaf2f8}.marker-eu{background:#eafaf1}
+@media(max-width:768px){table{font-size:.75em}}
+.charts,.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px 30px}.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(0,1fr) minmax(40px,1fr) 4em;align-items:center;gap:.5em;margin:.38em 0}.bars meter{width:100%}.market-grid article{padding:10px 14px;background:#f4f7fa;border-radius:8px}.market-grid h4{margin:.3em 0}nav{padding:0 0 14px}nav a{color:#185a80}.eyebrow{color:#315b70;font-weight:700;letter-spacing:.06em}
+.card p{line-height:1.65}.card h3{margin-top:0}.number{text-align:right;font-variant-numeric:tabular-nums}.index{overflow-wrap:anywhere;text-align:left}.card a{color:#185a80}svg[data-spark]{max-width:100%}#dataTable,.float-head table{table-layout:fixed}th,td{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="container" id="top">
+  <h2>全球股指估值报告</h2><nav><a href="#valuation">估值总表</a> · <a href="#changes">本期变化</a> · <a href="#charts">估值对照</a> · <a href="#markets">分市场</a> · <a href="#sources">口径与来源</a></nav><section class="card"><p class="eyebrow">全球宽基 · 2026-11-30（北京时间）</p>
+<h3>美国高于全球发达市场，新兴与前沿市场内部差异显著</h3>
+<p>截至 2026-10-30，MSCI USA 的市盈率为 <b>24.74×</b>，MSCI World 为 <b>22.29×</b>，MSCI 新兴市场为 <b>13.68×</b>。同期三者的股息率分别为 1.13%、1.54% 和 2.19%。这组差异反映了投资者为当期盈利支付的价格差异，行业构成及盈利周期也会影响比较。<small>置信度 高</small></p>
+<p>中国香港的 MSCI 指数为 <b>14.14×</b>，中国 A 股在岸指数为 <b>17.39×</b>，欧洲为 <b>16.79×</b>，日本为 <b>18.52×</b>。香港指数是 MSCI 香港市场口径，与恒生指数的成分范围不同。<small>置信度 高</small></p>
+<p>GuruFocus 公布的标普 500 市盈率为 <b>24.69×</b>（2026-11-27），席勒 CAPE 为 <b>37.71×</b>（2026-11-01）。同标记日期的 Multpl 月表显示 CAPE 为 39.82×，差异尚未核实。<small>置信度 中</small> <a href="https://www.gurufocus.com/economic_indicators/57/sp-500-pe-ratio">GuruFocus P/E</a> · <a href="https://www.gurufocus.com/economic_indicators/56/sp-500-shiller-cape-ratio">GuruFocus CAPE</a> · <a href="https://www.multpl.com/shiller-pe/table/by-month">Multpl 月表</a></p>
+</section>
+  <div class="card">
+    <p style="font-size:.8em;color:var(--sub);margin-bottom:10px">
+      💡 默认按市场分组；页面下滚表头自动浮动；点击列头排序（首次升序、再次降序），排序后切平铺，
+      <span id="resetSort">↺ 恢复分组视图</span>返回分组。N/A 恒排末尾。趋势图悬停显示逐月数值与来源。
+    </p>
+    <div class="table-scroll" id="valuation">
+      <table id="dataTable">
+        <thead><tr><th data-key="m">市场</th><th data-key="name">指数 / 来源</th><th data-key="v">P/E</th><th data-key="fwd">预期 P/E</th><th data-key="pb">P/B</th><th data-key="div">股息率</th><th data-key="cape">CAPE</th><th data-key="pct">P/E 分位</th><th data-key="capeP">CAPE 分位</th><th data-key="pbP">P/B 分位</th><th data-key="divP">股息率分位</th><th data-key="roe">ROE 估算</th><th data-key="erp">ERP 估算</th><th>P/E 13个月</th><th data-key="date">P/E 日期</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+<section class="card" id="changes"><h3>本期估值变化</h3><p>MSCI 同指数 2026-09-30 至 2026-10-30。下列为已取得两个同期快照的指数。倍数变化可能同时反映价格、盈利及成分调整。</p><ul><li><a href="https://www.msci.com/documents/10199/aad764ed-657c-4399-8be0-89320ad12547">MSCI ACWI</a> · 21.35× → 20.82×（-0.53 倍）</li><li><a href="https://www.msci.com/indexes/index/990100/msci-world-index">MSCI World</a> · 22.69× → 22.29×（-0.40 倍）</li><li><a href="https://www.msci.com/indexes/index/891800/msci-emerging-markets-index">MSCI Emerging Markets</a> · 14.90× → 13.68×（-1.22 倍）</li><li><a href="https://www.msci.com/indexes/index/984000/msci-usa-index">MSCI USA</a> · 25.37× → 24.74×（-0.63 倍）</li><li><a href="https://www.msci.com/documents/10199/6c11430b-6f30-4e00-bcfb-625b76f42fdd">MSCI Brazil</a> · 9.66× → 8.89×（-0.77 倍）</li></ul></section>
+<section class="card" id="charts"><h3>同期估值对照</h3><p>以 2026-10-30 的 MSCI 原指数为样本。图表从零起算。</p><div class="charts"><div><h4>市盈率</h4><ul class="bars"><li><span>MSCI Taiwan</span><meter min="0" max="27.46" value="27.46"></meter><b>27.46×</b></li><li><span>MSCI USA</span><meter min="0" max="27.46" value="24.74"></meter><b>24.74×</b></li><li><span>MSCI World</span><meter min="0" max="27.46" value="22.29"></meter><b>22.29×</b></li><li><span>MSCI India</span><meter min="0" max="27.46" value="21.95"></meter><b>21.95×</b></li><li><span>MSCI ACWI</span><meter min="0" max="27.46" value="20.82"></meter><b>20.82×</b></li><li><span>MSCI Australia</span><meter min="0" max="27.46" value="19.6"></meter><b>19.60×</b></li><li><span>MSCI Japan</span><meter min="0" max="27.46" value="18.52"></meter><b>18.52×</b></li><li><span>MSCI Singapore</span><meter min="0" max="27.46" value="18.3"></meter><b>18.30×</b></li><li><span>MSCI Pacific ex Japan IMI</span><meter min="0" max="27.46" value="18.2"></meter><b>18.20×</b></li><li><span>MSCI China A Onshore</span><meter min="0" max="27.46" value="17.39"></meter><b>17.39×</b></li><li><span>MSCI Vietnam</span><meter min="0" max="27.46" value="17.08"></meter><b>17.08×</b></li><li><span>MSCI Europe</span><meter min="0" max="27.46" value="16.79"></meter><b>16.79×</b></li><li><span>MSCI Hong Kong</span><meter min="0" max="27.46" value="14.14"></meter><b>14.14×</b></li><li><span>MSCI Emerging Markets</span><meter min="0" max="27.46" value="13.68"></meter><b>13.68×</b></li><li><span>MSCI Brazil</span><meter min="0" max="27.46" value="8.89"></meter><b>8.89×</b></li><li><span>MSCI Korea</span><meter min="0" max="27.46" value="8.52"></meter><b>8.52×</b></li></ul></div><div><h4>股息率</h4><ul class="bars"><li><span>MSCI Brazil</span><meter min="0" max="5.8" value="5.8"></meter><b>5.80%</b></li><li><span>MSCI Hong Kong</span><meter min="0" max="5.8" value="3.82"></meter><b>3.82%</b></li><li><span>MSCI Pacific ex Japan IMI</span><meter min="0" max="5.8" value="3.51"></meter><b>3.51%</b></li><li><span>MSCI Australia</span><meter min="0" max="5.8" value="3.48"></meter><b>3.48%</b></li><li><span>MSCI Singapore</span><meter min="0" max="5.8" value="3.26"></meter><b>3.26%</b></li><li><span>MSCI Europe</span><meter min="0" max="5.8" value="2.86"></meter><b>2.86%</b></li><li><span>MSCI China A Onshore</span><meter min="0" max="5.8" value="2.3"></meter><b>2.30%</b></li><li><span>MSCI Emerging Markets</span><meter min="0" max="5.8" value="2.19"></meter><b>2.19%</b></li><li><span>MSCI Japan</span><meter min="0" max="5.8" value="1.94"></meter><b>1.94%</b></li><li><span>MSCI Vietnam</span><meter min="0" max="5.8" value="1.74"></meter><b>1.74%</b></li><li><span>MSCI ACWI</span><meter min="0" max="5.8" value="1.61"></meter><b>1.61%</b></li><li><span>MSCI World</span><meter min="0" max="5.8" value="1.54"></meter><b>1.54%</b></li><li><span>MSCI Taiwan</span><meter min="0" max="5.8" value="1.44"></meter><b>1.44%</b></li><li><span>MSCI India</span><meter min="0" max="5.8" value="1.35"></meter><b>1.35%</b></li><li><span>MSCI USA</span><meter min="0" max="5.8" value="1.13"></meter><b>1.13%</b></li><li><span>MSCI Korea</span><meter min="0" max="5.8" value="0.98"></meter><b>0.98%</b></li></ul></div></div></section>
+<section class="card" id="markets"><h3>分市场分析</h3><div class="market-grid"><article><h4>全球基准</h4><p>全球 ACWI 覆盖发达及新兴市场。发达市场与新兴市场的市盈率相差 8.61 倍。区域与全球指数存在重叠。</p><p><a href="https://www.msci.com/documents/10199/aad764ed-657c-4399-8be0-89320ad12547">MSCI ACWI</a> · <a href="https://www.msci.com/indexes/index/990100/msci-world-index">MSCI World</a> · <a href="https://www.msci.com/indexes/index/891800/msci-emerging-markets-index">MSCI Emerging Markets</a></p></article><article><h4>中国 A 股</h4><p>中国 A 股在岸指数为 17.39 倍，预期市盈率为 12.03 倍。本地利率输入尚未配对，风险溢价留空。</p><p><a href="https://www.msci.com/documents/10199/dee20d77-051f-45d9-af6a-80f2b9911147">MSCI China A Onshore</a></p></article><article><h4>中国香港</h4><p>香港指数的市净率为 1.22 倍，在本次同期数据中最低。其成分范围与恒生指数不同。</p><p><a href="https://www.msci.com/documents/10199/e2bd22fb-45de-4611-a6e3-636613772c20">MSCI Hong Kong</a></p></article><article><h4>美国</h4><p>MSCI 美国为 24.74 倍，盈利收益率约 4.04%，减去同期 4.94% 的美债收益率后，粗估利差为 −0.90 个百分点。标普 500 另有 11 月发布的滚动市盈率与席勒市盈率。</p><p><a href="https://www.msci.com/indexes/index/984000/msci-usa-index">MSCI USA</a> · <a href="https://www.gurufocus.com/economic_indicators/57/sp-500-pe-ratio">S&amp;P 500</a></p></article><article><h4>欧洲</h4><p>欧洲宽基为 16.79 倍，股息率为 2.86%。指数跨多个币种，单一国债收益率难以代表整体利率锚。</p><p><a href="https://www.msci.com/documents/10199/d8faf345-7ed5-471a-bcfc-6e1822377db5">MSCI Europe</a></p></article><article><h4>日本</h4><p>日本宽基为 18.52 倍，市净率为 1.93 倍，股息率 1.94%。缺少足量的同口径历史观测，历史分位留空。</p><p><a href="https://www.msci.com/documents/10199/255599/msci-japan-index.pdf">MSCI Japan</a></p></article><article><h4>亚太发达（日本除外）</h4><p>澳大利亚与新加坡的股息率分别为 3.48% 和 3.26%。新加坡前三家银行占该指数约 62.74%，金融股权重会影响估值解读。</p><p><a href="https://www.msci.com/documents/10199/ff245708-ddb9-48cd-8da6-c65b1598b227">MSCI Pacific ex Japan IMI</a> · <a href="https://www.msci.com/documents/10199/255599/msci-singapore-index.pdf">MSCI Singapore</a> · <a href="https://www.msci.com/documents/10199/94a70a47-b801-430c-a4d2-5f1b9cf81180">MSCI Australia</a></p></article><article><h4>亚洲新兴市场</h4><p>中国台湾与韩国的市盈率分别为 27.46 倍和 8.52 倍。韩国本期股息率为 0.98%，是这组同期样本的最低值。行业和盈利周期差异需要另行核验。</p><p><a href="https://www.msci.com/indexes/index/915800/msci-taiwan-index">MSCI Taiwan</a> · <a href="https://www.msci.com/indexes/index/941000/msci-korea-index">MSCI Korea</a></p></article><article><h4>其他新兴及前沿市场</h4><p>巴西、越南、印度分别为 8.89、17.08 和 21.95 倍。越南指数最大单一成分占 34.07%，而且公开事实表未给出预期市盈率。巴西 5.80% 的股息率需结合本地利率和行业结构理解。</p><p><a href="https://www.msci.com/documents/10199/5b1c718d-3b17-495c-98e4-a05260070960">MSCI India</a> · <a href="https://www.msci.com/documents/10199/6c11430b-6f30-4e00-bcfb-625b76f42fdd">MSCI Brazil</a> · <a href="https://www.msci.com/documents/10199/300e834f-19c2-4d34-b6d0-a04fc25d9e81">MSCI Vietnam</a></p></article></div></section>
+<section class="card"><h3>风险与数据质量</h3><ul><li>港股、新加坡和越南等单市场样本，解读时需考虑成分集中度及行业构成。</li><li>跨币种投资需另外跟踪汇率和本地利率。报告只展示已配对日期和币种的美国利率锚。</li><li>完整历史分位与全面的同口径月度历史仍有缺口。当前结论以同期横向样本与可核验的两期变化为基础。</li></ul><h4>本版变化</h4><p>覆盖从 11 只扩展至 17 只原生指数，加入前期变化、离线图表和分市场解读。原有估值观测日期按来源保留。</p></section>
+<section class="card" id="sources">
+<h3>数据口径与覆盖</h3>
+<p>主比较采用 MSCI 2026-10-30 同期事实表或指数页。MSCI World 和新兴市场的三项核心估值也与 <a href="https://www.msci.com/documents/10199/aad764ed-657c-4399-8be0-89320ad12547">MSCI ACWI 事实表</a>核对一致。标普 500 的 GuruFocus 行采用另一个指数与数据日期，参与排序时仅作读数参考。</p>
+<p>P/E（Price-to-Earnings，市盈率）衡量价格相对已实现盈利的倍数。预期 P/E 使用预测盈利。P/B（Price-to-Book，市净率）衡量价格相对账面价值。股息率为股息相对价格的百分比。CAPE（Cyclically Adjusted Price-to-Earnings，周期调整市盈率）用过去 10 年经通胀调整的平均盈利。ROE（Return on Equity，净资产收益率）按同截面的 P/B ÷ P/E 估算，置信度中。ERP（Equity Risk Premium，股权风险溢价）以盈利收益率减同日同币种 10 年期国债收益率粗估，置信度中。MSCI USA 使用 2026-10-30 的美债收益率 4.94%。<a href="https://fred.stlouisfed.org/data/DGS10">FRED DGS10</a></p>
+<p>13 个月窗口为 2025-11 至 2026-11。月图采用该月已核验的估值点，11 月标普 500 点为 27 日。每条序列使用同一家机构，缺月留空。各历史分位因缺少覆盖充分的同口径序列而标为 N/A。GuruFocus 的<a href="https://www.gurufocus.com/economic_indicators/56/sp-500-shiller-cape-ratio">标普 500 CAPE 来源</a>与 P/E 日期分别记录。GuruFocus 的<a href="https://www.gurufocus.com/global-market-valuation.php">全球巴菲特指标</a>以总市值相对 GDP 衡量市场估值。</p>
+<p>样本涵盖 17 个原生指数。加拿大、中东、非洲以及欧洲和亚太部分单国指数未单列。本次优先选取 MSCI 可在同一日期核验的宽基系列，区域指数与单国指数存在成分重叠。</p>
+<h3>趋势历史点来源</h3><ul><li><a href="https://www.msci.com/documents/10199/79cd4d77-30ea-bcfa-4699-29620d014d79">MSCI 官方历史事实表</a> · MSCI ACWI 2026-04 P/E 23.50×；MSCI World 2026-04 P/E 24.39×；MSCI Emerging Markets 2026-04 P/E 18.48×</li><li><a href="https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-jpy-net.pdf">MSCI 官方历史事实表</a> · MSCI ACWI 2026-09 P/E 21.35×；MSCI World 2026-09 P/E 22.69×；MSCI Emerging Markets 2026-09 P/E 14.90×</li><li><a href="https://www.msci.com/documents/10199/255599/msci-usa-index-cad-gross.pdf">MSCI 官方历史事实表</a> · MSCI USA 2026-09 P/E 25.37×</li><li><a href="https://www.msci.com/documents/10199/28906fb6-60ec-47ed-963b-da6ac4a29916">MSCI 官方历史事实表</a> · MSCI Brazil 2026-09 P/E 9.66×</li></ul>
+</section></div>
+<script>
+/* ==================== 数据层（替换这里）==================== */
+const ROWS=[{"m": "gl", "name": "MSCI ACWI", "v": 20.82, "fwd": 15.64, "pb": 3.71, "div": 1.61, "roe": 17.81940441882805, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/aad764ed-657c-4399-8be0-89320ad12547", "confidence": "高"}, {"m": "gl", "name": "MSCI World", "v": 22.29, "fwd": 17.38, "pb": 4.06, "div": 1.54, "roe": 18.214445939883355, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/indexes/index/990100/msci-world-index", "confidence": "高"}, {"m": "gl", "name": "MSCI Emerging Markets", "v": 13.68, "fwd": 8.7, "pb": 2.2, "div": 2.19, "roe": 16.081871345029242, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/indexes/index/891800/msci-emerging-markets-index", "confidence": "高"}, {"m": "cn", "name": "MSCI China A Onshore", "v": 17.39, "fwd": 12.03, "pb": 1.8, "div": 2.3, "roe": 10.350776308223116, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/dee20d77-051f-45d9-af6a-80f2b9911147", "confidence": "高"}, {"m": "hk", "name": "MSCI Hong Kong", "v": 14.14, "fwd": 13.77, "pb": 1.22, "div": 3.82, "roe": 8.628005657708627, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/e2bd22fb-45de-4611-a6e3-636613772c20", "confidence": "高"}, {"m": "us", "name": "MSCI USA", "v": 24.74, "fwd": 18.7, "pb": 5.58, "div": 1.13, "roe": 22.55456750202102, "erp": -0.8979628132578821, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/indexes/index/984000/msci-usa-index", "confidence": "高"}, {"m": "us", "name": "S&amp;P 500", "v": 24.694, "fwd": null, "pb": null, "div": null, "roe": null, "erp": null, "cape": 37.71, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-11-27", "url": "https://www.gurufocus.com/economic_indicators/57/sp-500-pe-ratio", "confidence": "中"}, {"m": "eu", "name": "MSCI Europe", "v": 16.79, "fwd": 14.08, "pb": 2.5, "div": 2.86, "roe": 14.889815366289458, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/d8faf345-7ed5-471a-bcfc-6e1822377db5", "confidence": "高"}, {"m": "jp", "name": "MSCI Japan", "v": 18.52, "fwd": 14.62, "pb": 1.93, "div": 1.94, "roe": 10.421166306695465, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/255599/msci-japan-index.pdf", "confidence": "高"}, {"m": "pa", "name": "MSCI Pacific ex Japan IMI", "v": 18.2, "fwd": 16.26, "pb": 1.95, "div": 3.51, "roe": 10.714285714285715, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/ff245708-ddb9-48cd-8da6-c65b1598b227", "confidence": "高"}, {"m": "em", "name": "MSCI India", "v": 21.95, "fwd": 18.45, "pb": 3.09, "div": 1.35, "roe": 14.07744874715262, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/5b1c718d-3b17-495c-98e4-a05260070960", "confidence": "高"}, {"m": "pa", "name": "MSCI Singapore", "v": 18.3, "fwd": 15.77, "pb": 2.15, "div": 3.26, "roe": 11.748633879781421, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/255599/msci-singapore-index.pdf", "confidence": "高"}, {"m": "pa", "name": "MSCI Australia", "v": 19.6, "fwd": 18.3, "pb": 2.75, "div": 3.48, "roe": 14.030612244897958, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/94a70a47-b801-430c-a4d2-5f1b9cf81180", "confidence": "高"}, {"m": "as", "name": "MSCI Taiwan", "v": 27.46, "fwd": 16.5, "pb": 5.56, "div": 1.44, "roe": 20.2476329206118, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/indexes/index/915800/msci-taiwan-index", "confidence": "高"}, {"m": "as", "name": "MSCI Korea", "v": 8.52, "fwd": 4.0, "pb": 1.91, "div": 0.98, "roe": 22.417840375586856, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/indexes/index/941000/msci-korea-index", "confidence": "高"}, {"m": "em", "name": "MSCI Brazil", "v": 8.89, "fwd": 7.58, "pb": 1.71, "div": 5.8, "roe": 19.23509561304837, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/6c11430b-6f30-4e00-bcfb-625b76f42fdd", "confidence": "高"}, {"m": "em", "name": "MSCI Vietnam", "v": 17.08, "fwd": null, "pb": 2.13, "div": 1.74, "roe": 12.47072599531616, "erp": null, "cape": null, "pct": null, "capeP": null, "pbP": null, "divP": null, "date": "2026-10-30", "url": "https://www.msci.com/documents/10199/300e834f-19c2-4d34-b6d0-a04fc25d9e81", "confidence": "高"}];
+const mLabels={"gl": "全球基准", "cn": "中国 A 股", "hk": "中国香港", "us": "美国", "eu": "欧洲", "jp": "日本", "pa": "亚太发达（日本除外）", "em": "其他新兴及前沿市场", "as": "亚洲新兴市场"};
+const mColors={};
+const TREND_MONTHS=["2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"];
+const MONTHS=TREND_MONTHS;
+const trends={"MSCI ACWI":{s:"MSCI 官方",v:[null, null, null, null, null, 23.5, null, null, null, null, 21.35, 20.82, null]},"MSCI World":{s:"MSCI 官方",v:[null, null, null, null, null, 24.39, null, null, null, null, 22.69, 22.29, null]},"MSCI Emerging Markets":{s:"MSCI 官方",v:[null, null, null, null, null, 18.48, null, null, null, null, 14.9, 13.68, null]},"MSCI China A Onshore":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 17.39, null]},"MSCI Hong Kong":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 14.14, null]},"MSCI USA":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, 25.37, 24.74, null]},"S&amp;P 500":{s:"GuruFocus",v:[null, null, null, null, null, null, null, null, null, null, null, null, 24.694]},"MSCI Europe":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 16.79, null]},"MSCI Japan":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 18.52, null]},"MSCI Pacific ex Japan IMI":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 18.2, null]},"MSCI India":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 21.95, null]},"MSCI Singapore":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 18.3, null]},"MSCI Australia":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 19.6, null]},"MSCI Taiwan":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 27.46, null]},"MSCI Korea":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 8.52, null]},"MSCI Brazil":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, 9.66, 8.89, null]},"MSCI Vietnam":{s:"MSCI 官方",v:[null, null, null, null, null, null, null, null, null, null, null, 17.08, null]}};
+const GROUPS=[{"label": "全球基准", "ms": ["gl"], "sub": "共 3 个指数 · 多币种"}, {"label": "中国 A 股", "ms": ["cn"], "sub": "共 1 个指数 · 人民币"}, {"label": "中国香港", "ms": ["hk"], "sub": "共 1 个指数 · 港元"}, {"label": "美国", "ms": ["us"], "sub": "共 2 个指数 · 美元"}, {"label": "欧洲", "ms": ["eu"], "sub": "共 1 个指数 · 多币种"}, {"label": "日本", "ms": ["jp"], "sub": "共 1 个指数 · 日元"}, {"label": "亚太发达（日本除外）", "ms": ["pa"], "sub": "共 3 个指数 · 多币种"}, {"label": "其他新兴及前沿市场", "ms": ["em"], "sub": "共 3 个指数 · 各市场本币"}, {"label": "亚洲新兴市场", "ms": ["as"], "sub": "共 2 个指数 · 韩元 / 新台币"}];
+const COLS=15;
+/* ==================== 格式化函数 ==================== */
+function pCls(v){if(v==null)return"na";if(v<20)return"pct-0-20";if(v<40)return"pct-20-40";if(v<60)return"pct-40-60";if(v<80)return"pct-60-80";return"pct-80-100";}
+function fPct(v){if(v==null)return'<span class="na">N/A</span>';return'<span class="'+pCls(v)+'" style="padding:3px 8px;border-radius:4px;display:inline-block">'+v+'%</span>';}
+function chgB(v){if(v==null||v===0)return"";const a=Math.round(Math.abs(v)*10)/10;return v>0?' <span class="chg-up">▲'+a+'</span>':' <span class="chg-dn">▼'+a+'</span>';}
+
+/* ==================== 4. 趋势迷你图 ==================== */
+function sparkSVG(d){
+  const t=trends[d.name];
+  if(!t||!Array.isArray(t.v))return'<span class="na">N/A</span>';
+  const W=92,H=38,P=4;
+  const x=i=>P+(i/(MONTHS.length-1))*(W-2*P);
+  const vals=t.v.map((v,i)=>({i,v:(typeof v==="number"?v:null),m:MONTHS[i]})).filter(p=>p.v!==null);
+  if(vals.length===0)return'<span class="na">N/A</span>';
+  const avg=vals.reduce((s,p)=>s+p.v,0)/vals.length;
+  let half=Math.max(...vals.map(p=>Math.abs(p.v-avg)))*1.15;
+  if(!(half>0))half=1;
+  const y=v=>H/2-((v-avg)/half)*(H/2-P);
+  const line=vals.map(p=>({i:p.i,x:x(p.i),y:y(p.v),v:p.v,m:p.m}));
+  const yAvg=y(avg);
+  const c=mColors[d.m]||"#888";
+  const segs=[];
+  line.forEach(p=>{const last=segs[segs.length-1];if(last&&p.i===last[last.length-1].i+1)last.push(p);else segs.push([p]);});
+  const polys=segs.map(s=>s.length>1?'<polyline points="'+s.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="1.6" opacity=".85"/>':'').join('');
+  const visDots=line.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="2.6" fill="'+c+'" opacity=".85"/>').join("");
+  const hitDots=line.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="7" fill="transparent" pointer-events="all"/>').join("");
+  const lineAttr=line.map(p=>p.m+":"+p.v+":"+p.x.toFixed(1)+":"+p.y.toFixed(1)).join(",");
+  return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" data-spark="1" data-nm="'+d.name+'" data-src="'+t.s+'" data-line="'+lineAttr+'" style="display:block;margin:auto;overflow:visible;cursor:crosshair">'
+    +'<line x1="'+P+'" y1="'+yAvg.toFixed(1)+'" x2="'+(W-P)+'" y2="'+yAvg.toFixed(1)+'" stroke="#999" stroke-width="1" stroke-dasharray="2,2" opacity=".55"/>'
+    +polys+visDots
+    +'<circle class="spk-hl" cx="0" cy="0" r="5" fill="none" stroke="'+c+'" stroke-width="2" opacity="0"/>'
+    +hitDots+'</svg>';
+}
+
+/* ==================== 5. 逐点 tooltip ==================== */
+(function(){
+  if(typeof document==="undefined")return;
+  const tip=document.createElement("div");
+  tip.id="spkTip";
+  tip.style.cssText="position:fixed;display:none;z-index:99999;pointer-events:none;background:rgba(33,33,33,.94);color:#fff;font-size:12px;line-height:1.6;padding:6px 10px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap";
+  document.body.appendChild(tip);  // 关键：必须挂载
+  let lastHl=null;
+  function show(e){
+    const svg=(e.target&&typeof e.target.closest==="function")?e.target.closest("svg[data-spark]"):null;
+    if(!svg){if(lastHl){lastHl.setAttribute("opacity","0");lastHl=null;}tip.style.display="none";return;}
+    const raw=svg.getAttribute("data-line");if(!raw)return;
+    const pts=raw.split(",").map(s=>{const a=s.split(":");return{m:a[0],v:a[1],x:parseFloat(a[2]),y:parseFloat(a[3])};});
+    const rect=svg.getBoundingClientRect();if(!rect||!rect.width)return;
+    const mx=e.clientX-rect.left;let p=pts[0];
+    pts.forEach(q=>{if(Math.abs(q.x-mx)<Math.abs(p.x-mx))p=q;});  // 最近点吸附
+    const hl=svg.querySelector(".spk-hl");
+    if(hl){hl.setAttribute("cx",p.x);hl.setAttribute("cy",p.y);hl.setAttribute("opacity",".9");if(lastHl&&lastHl!==hl)lastHl.setAttribute("opacity","0");lastHl=hl;}
+    tip.innerHTML="<b>"+svg.getAttribute("data-nm")+"</b> · "+p.m+"<br>值 = <b style='font-size:14px'>"+parseFloat(p.v).toFixed(2)+"</b><br><span style='opacity:.75;font-size:11px'>来源："+(svg.getAttribute("data-src")||"")+"</span>";
+    tip.style.display="block";
+    const r=tip.getBoundingClientRect(),pad=10;
+    let lx=e.clientX+pad,ly=e.clientY+pad;
+    if(lx+r.width>(window.innerWidth||1024)-8)lx=e.clientX-r.width-pad;
+    if(ly+r.height>(window.innerHeight||768)-8)ly=e.clientY-r.height-pad;
+    tip.style.left=Math.max(4,lx)+"px";tip.style.top=Math.max(4,ly)+"px";
+  }
+  document.addEventListener("mousemove",show,{passive:true});
+  document.addEventListener("pointermove",show,{passive:true});
+  document.addEventListener("pointerdown",show,{passive:true});
+  document.addEventListener("scroll",()=>{tip.style.display="none";},{passive:true,capture:true});
+})();
+
+/* ==================== 行渲染 / 3. 分组 / 1. 排序 ==================== */
+const tb=document.getElementById("tableBody");
+function rowHTML(d){
+  const fmt=(v,unit='×')=>v==null?'<span class="na">N/A</span>':v.toFixed(2)+unit;
+  return '<td>'+mLabels[d.m]+'</td><td class="index"><a href="'+d.url+'">'+d.name+'</a></td>'
+    +["v", "fwd", "pb", "div", "cape", "pct", "capeP", "pbP", "divP", "roe", "erp"].map(k=>'<td class="number">'+fmt(d[k],['div','pct','capeP','pbP','divP','roe','erp'].includes(k)?'%':'×')+'</td>').join('')
+    +'<td>'+sparkSVG(d)+'</td><td>'+d.date+'<br><small>置信度 '+d.confidence+'</small></td>';
+}
+function renderRows(list){tb.innerHTML="";list.forEach(d=>{const tr=document.createElement("tr");tr.className="marker-"+d.m;tr.innerHTML=rowHTML(d);tb.appendChild(tr);});}
+function renderGrouped(){
+  tb.innerHTML="";
+  GROUPS.forEach(g=>{
+    const gr=document.createElement("tr");gr.className="group-row";
+    gr.innerHTML='<td colspan="'+COLS+'">'+g.label+'<span class="grp-sub">'+g.sub+'</span></td>';
+    tb.appendChild(gr);
+    ROWS.filter(d=>g.ms.includes(d.m)).forEach(d=>{const r=document.createElement("tr");r.className="marker-"+d.m;r.innerHTML=rowHTML(d);tb.appendChild(r);});
+  });
+}
+renderGrouped();
+
+let curSort=null,curDir=1;
+function clearInd(){document.querySelectorAll("#dataTable thead th").forEach(t=>{t.classList.remove("sort-asc","sort-desc");const i=t.querySelector(".sort-ind");if(i)i.textContent="↕";});}
+document.querySelectorAll("#dataTable thead th[data-key]").forEach(th=>{
+  th.classList.add("sortable");th.insertAdjacentHTML("beforeend",'<span class="sort-ind">↕</span>');
+  th.addEventListener("click",()=>{
+    const k=th.dataset.key;curDir=(curSort===k)?-curDir:1;curSort=k;clearInd();
+    th.classList.add(curDir>0?"sort-asc":"sort-desc");th.querySelector(".sort-ind").textContent=curDir>0?"▲":"▼";
+    const list=[...ROWS].sort((a,b)=>{const va=a[k],vb=b[k];const an=va==null,bn=vb==null;
+      if(an&&bn)return 0;if(an)return 1;if(bn)return -1;
+      if(typeof va==="string")return String(va).localeCompare(String(vb),"zh")*curDir;
+      return (va-vb)*curDir;});
+    renderRows(list);
+  });
+});
+const rs=document.getElementById("resetSort");
+if(rs)rs.addEventListener("click",()=>{curSort=null;curDir=1;clearInd();renderGrouped();});
+
+/* ==================== 2. 页面级浮动表头 ==================== */
+(function(){
+  const wrap=document.querySelector(".table-scroll");
+  const table=document.getElementById("dataTable");
+  const thead=table&&table.querySelector("thead");
+  if(!wrap||!thead||typeof wrap.getBoundingClientRect!=="function")return;
+  const origTh=Array.from(thead.querySelectorAll("th"));
+  const floatWrap=document.createElement("div");floatWrap.className="float-head";
+  const floatTable=document.createElement("table");floatTable.innerHTML=thead.innerHTML;
+  floatWrap.appendChild(floatTable);document.body.appendChild(floatWrap);
+  const floatTh=Array.from(floatTable.querySelectorAll("th"));
+  floatTh.forEach((fth,i)=>{fth.style.cursor="pointer";fth.addEventListener("click",()=>{if(origTh[i])origTh[i].click();});});
+  function sync(){
+    const rect=wrap.getBoundingClientRect();const headerH=thead.offsetHeight||40;
+    const active=rect.top<=-headerH&&rect.bottom>headerH+60;
+    if(active){
+      floatWrap.style.display="block";
+      floatWrap.style.left=Math.max(0,rect.left)+"px";floatWrap.style.width=rect.width+"px";
+      floatTable.style.width=table.offsetWidth+"px";
+      floatTh.forEach((fth,i)=>{if(origTh[i])fth.style.width=origTh[i].offsetWidth+"px";});
+      floatWrap.scrollLeft=wrap.scrollLeft;
+    }else{floatWrap.style.display="none";}
+  }
+  window.addEventListener("scroll",sync,{passive:true});
+  window.addEventListener("resize",sync);
+  wrap.addEventListener("scroll",sync,{passive:true});
+  sync();
+})();
+</script>
+</body>
+</html>
