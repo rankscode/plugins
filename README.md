@@ -16,3 +16,10 @@
 ## 报告示例
 
 [2026-11-30 全球股指估值详细报告](reports/2026-11-30-global-index-valuation.html)。下载 HTML 后用浏览器打开，可离线使用。
+
+## 一手事实检索 Skill
+
+用于核验公司、科技和 AI 领域的事实，区分来源层级与核验状态，并附上原文链接及日期。
+
+- [安装与使用示例](skills/primary-source-research/README.md)
+- [技能入口](skills/primary-source-research/SKILL.md)
